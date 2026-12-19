@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisah Kita ❤️ Ruang Kecil Kita Berdua</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe4ea',
+                            200: '#fecdd9',
+                            300: '#fda4ba',
+                            400: '#fb7196',
+                            500: '#f43f72',
+                            600: '#e11d58',
+                            700: '#be1247',
+                        },
+                        cream: '#fff9f2',
+                        burgundy: '#591c2f',
+                        gold: '#d4a373',
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
+                        'bounce-in': 'bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(3deg)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.85) translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background gradien pastel romantis */
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #fff9f2 45%, #ffe4ea 100%);
+            color: #591c2f;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism lembut */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 40px -10px rgba(225, 29, 88, 0.14), 0 4px 12px rgba(89, 28, 47, 0.04);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(253, 164, 186, 0.5);
+        }
+
+        /* Tombol Romantis dengan efek shine */
+        .btn-romantic {
+            background: linear-gradient(135deg, #f43f72 0%, #be1247 100%);
+            color: white;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 88, 0.45);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-romantic:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 26px -4px rgba(225, 29, 88, 0.55);
+        }
+        .btn-romantic:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Flip Card 3D untuk Papan Apresiasi */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animasi Floating Hearts Background */
+        #bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: riseUp linear infinite;
+            user-select: none;
+        }
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(35px) rotate(25deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Animasi Heart Burst Particle */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 1.5rem;
+            user-select: none;
+            will-change: transform, opacity;
+        }
+
+        /* Animasi Equalizer Musik */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #e11d58, #fda4ba);
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar-1 { animation: eqBounce 0.9s ease-in-out infinite; }
+        .eq-playing .eq-bar-2 { animation: eqBounce 0.65s ease-in-out infinite 0.15s; }
+        .eq-playing .eq-bar-3 { animation: eqBounce 1.05s ease-in-out infinite 0.3s; }
+        .eq-playing .eq-bar-4 { animation: eqBounce 0.75s ease-in-out infinite 0.1s; }
+        @keyframes eqBounce {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
+        }
+
+        /* Custom range slider untuk volume & progress */
+        input[type="range"].romantic-range {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 9999px;
+            background: #fecdd9;
+            outline: none;
+        }
+        input[type="range"].romantic-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e11d58;
+            cursor: pointer;
+            box-shadow: 0 0 0 2px #fff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 228, 234, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fda4ba;
+            border-radius: 9999px;
+        }
+
+        /* Tab active indicator */
+        .nav-tab-active {
+            background: linear-gradient(135deg, #f43f72 0%, #e11d58 100%);
+            color: white;
+            box-shadow: 0 6px 16px -4px rgba(225, 29, 88, 0.4);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center">
+
+    <!-- Latar Belakang Hati Melayang -->
+    <div id="bg-hearts" aria-hidden="true"></div>
+
+    <!-- Floating Appreciation Toast / Bubble -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <!-- Header / Top Bar -->
+    <header class="relative z-20 w-full max-w-4xl px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-blush-400 to-blush-600 flex items-center justify-center text-white shadow-md animate-pulse-soft">
+                ❤️
+            </div>
+            <div class="min-w-0">
+                <h1 class="font-serif font-bold text-lg sm:text-xl leading-tight text-burgundy truncate">Kisah Kita</h1>
+                <div class="flex items-center gap-1.5">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-blush-300 shrink-0"></span>
+                    <p id="header-couple-names" class="text-[11px] sm:text-xs text-blush-600 font-medium truncate">Ruang Kecil Berdua</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Tombol Kirim Pelukan Real-time (muncul saat di dalam room) -->
+            <button id="btn-send-hug" onclick="sendHug(event)" class="hidden glass-pill px-3 py-2 rounded-full text-xs font-semibold text-blush-700 hover:bg-white transition flex items-center gap-1 shadow-sm cursor-pointer">
+                <span>🫂</span>
+                <span class="hidden sm:inline">Kirim Pelukan</span>
+            </button>
+            <!-- Tombol Keluar / Ganti Room -->
+            <button id="btn-back-setup" onclick="leaveRoom()" class="hidden glass-pill px-2.5 py-2 rounded-full text-xs font-semibold text-burgundy hover:bg-white transition flex items-center gap-1 shadow-sm cursor-pointer" title="Kembali ke Lobby">
+                <span>🚪</span>
+                <span class="hidden sm:inline">Lobby</span>
+            </button>
+            <!-- Toggle Efek Suara Interaksi -->
+            <button id="btn-sound" onclick="toggleSound()" class="glass-pill w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-base sm:text-lg shadow-sm hover:scale-105 transition cursor-pointer" title="Nyalakan/Matikan Efek Suara">
+                <span id="sound-icon">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="relative z-10 w-full max-w-4xl px-4 pb-32 flex-1 flex flex-col items-center justify-center">
+
+        <!-- =========================================
+             1. HALAMAN LOBBY (BUAT / GABUNG ROOM)
+             ========================================= -->
+        <section id="view-setup" class="w-full max-w-lg mt-4 sm:mt-6 animate-bounce-in">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-9 text-center relative overflow-hidden">
+                <!-- Dekorasi Sudut -->
+                <div class="absolute -top-6 -right-6 text-6xl opacity-15 rotate-12 pointer-events-none">🌹</div>
+                <div class="absolute -bottom-6 -left-6 text-6xl opacity-15 -rotate-12 pointer-events-none">💖</div>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100 text-blush-700 text-xs font-semibold tracking-wide mb-4">
+                     Ruang Istirahat Sejenak Untuk Kita
+                </div>
+
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mb-3 leading-snug">
+                    Jarang Ketemu, Tapi <span class="italic text-blush-600">Selalu Ada</span>
+                </h2>
+                <p class="text-sm sm:text-base text-burgundy/80 mb-6 leading-relaxed">
+                    Di tengah kesibukan masing-masing, yuk sempatkan beberapa menit untuk saling sapa, main teka-teki manis, dan mengingatkan betapa berharganya kehadiranmu.
+                </p>
+
+                <!-- Input Nama Kamu -->
+                <div class="text-left mb-5">
+                    <label for="input-my-name" class="block text-xs font-semibold text-burgundy/80 uppercase tracking-wider mb-1.5 ml-1">Nama Panggilanmu</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg">🥰</span>
+                        <input id="input-my-name" type="text" placeholder="Contoh: Kamu / Dinda / Budi" maxlength="20"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/90 border border-blush-200 focus:border-blush-500 focus:ring-2 focus:ring-blush-200 outline-none text-burgundy font-medium placeholder:text-burgundy/40 transition">
+                    </div>
+                </div>
+
+                <!-- Pilihan Buat Room Baru -->
+                <button onclick="createRoom(event)" id="btn-create-room" class="btn-romantic w-full py-3.5 rounded-2xl font-bold text-base flex items-center justify-center gap-2 cursor-pointer mb-4">
+                    <span>💌 Buat Room Baru Berdua</span>
+                </button>
+
+                <!-- Divider -->
+                <div class="flex items-center gap-3 my-4">
+                    <div class="flex-1 h-px bg-blush-200"></div>
+                    <span class="text-xs font-semibold text-burgundy/50 uppercase tracking-wider">atau gabung room</span>
+                    <div class="flex-1 h-px bg-blush-200"></div>
+                </div>
+
+                <!-- Gabung dengan Kode Room -->
+                <div class="flex gap-2">
+                    <input id="input-room-code" type="text" placeholder="KODE (mis. A7K9)" maxlength="8"
+                        class="flex-1 px-4 py-3 rounded-2xl bg-white/90 border border-blush-200 focus:border-blush-500 focus:ring-2 focus:ring-blush-200 outline-none text-burgundy font-bold uppercase tracking-widest text-center placeholder:font-normal placeholder:tracking-normal placeholder:text-burgundy/40 transition">
+                    <button onclick="joinRoom(event)" id="btn-join-room" class="glass-pill px-5 py-3 rounded-2xl font-bold text-sm text-blush-700 hover:bg-blush-50 border-blush-300 transition cursor-pointer shrink-0">
+                        Gabung ✨
+                    </button>
+                </div>
+
+                <p id="lobby-status" class="text-xs text-burgundy/60 mt-4 italic">Siap menghubungkan kalian berdua secara real-time…</p>
+            </div>
+        </section>
+
+        <!-- =========================================
+             1B. PANEL MENUNGGU PASANGAN / KODE ROOM
+             ========================================= -->
+        <section id="view-waiting" class="hidden w-full max-w-lg mt-4 animate-bounce-in">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-9 text-center space-y-5">
+                <div class="text-5xl animate-pulse-soft">💌</div>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blush-600 mb-1">Kode Room Kalian</p>
+                    <div id="display-room-code" class="font-serif text-4xl sm:text-5xl font-bold tracking-[0.2em] text-burgundy bg-white/80 rounded-2xl py-3 px-4 border border-blush-200 inline-block">----</div>
+                </div>
+                <p class="text-sm text-burgundy/80 leading-relaxed">
+                    Kirim kode ini ke dia supaya kalian bisa langsung masuk ke ruang yang sama dan main bareng sekarang juga.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <button onclick="copyRoomCode()" class="glass-pill px-5 py-3 rounded-2xl font-semibold text-sm text-burgundy hover:bg-white transition cursor-pointer flex items-center justify-center gap-2">
+                        <span>📋</span> Salin Kode
+                    </button>
+                    <button onclick="shareToWhatsApp()" class="px-5 py-3 rounded-2xl font-semibold text-sm text-white bg-emerald-500 hover:bg-emerald-600 shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+                        <span>💬</span> Kirim ke WhatsApp
+                    </button>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="enterGameNow()" class="btn-romantic w-full py-3.5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                        Masuk ke Ruang Permainan Sekarang ✨
+                    </button>
+                    <p class="text-[11px] text-burgundy/55 mt-2">Bisa langsung masuk duluan sambil menunggu dia bergabung!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             2. HALAMAN UTAMA GAME (MENU & 4 MODE)
+             ========================================= -->
+        <section id="view-game" class="hidden w-full mt-3 space-y-5">
+
+            <!-- Info Bar Kode Room Kecil -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="glass-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-burgundy flex items-center gap-2">
+                    <span>Kode Room:</span>
+                    <span id="ingame-room-code" class="font-bold tracking-widest text-blush-700">----</span>
+                    <button onclick="copyRoomCode()" class="hover:text-blush-600 cursor-pointer" title="Salin Kode">📋</button>
+                </div>
+                <div id="partner-presence-pill" class="glass-pill px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-burgundy flex items-center gap-1.5">
+                    <span id="partner-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="partner-status-text">Menunggu dia bergabung…</span>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab 4 Mode -->
+            <nav class="glass-card rounded-3xl p-2 flex flex-wrap sm:flex-nowrap justify-center gap-1.5 sm:gap-2">
+                <button onclick="switchTab('riddles', event)" id="tab-riddles" class="nav-tab flex-1 min-w-[130px] py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 nav-tab-active cursor-pointer">
+                    <span>🧩</span>
+                    <span>Teka-Teki Cinta</span>
+                </button>
+                <button onclick="switchTab('quiz', event)" id="tab-quiz" class="nav-tab flex-1 min-w-[130px] py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-semibold text-burgundy hover:bg-blush-100/70 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>💑</span>
+                    <span>Seberapa Kompak</span>
+                </button>
+                <button onclick="switchTab('cards', event)" id="tab-cards" class="nav-tab flex-1 min-w-[130px] py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-semibold text-burgundy hover:bg-blush-100/70 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>🃏</span>
+                    <span>Papan Apresiasi</span>
+                </button>
+                <button onclick="switchTab('meter', event)" id="tab-meter" class="nav-tab flex-1 min-w-[130px] py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-semibold text-burgundy hover:bg-blush-100/70 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>💓</span>
+                    <span>Sentuh Hati</span>
+                </button>
+            </nav>
+
+            <!-- PANEL 1: TEKA-TEKI CINTA -->
+            <div id="panel-riddles" class="game-panel animate-bounce-in">
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 max-w-2xl mx-auto">
+                    <!-- Progress -->
+                    <div class="flex items-center justify-between text-xs font-semibold text-blush-700 mb-3">
+                        <span id="riddle-counter">Teka-teki 1 dari 10</span>
+                        <span class="px-3 py-1 rounded-full bg-blush-100">Skor Manis: <span id="riddle-score">0</span></span>
+                    </div>
+                    <div class="w-full h-2 bg-blush-100 rounded-full overflow-hidden mb-6">
+                        <div id="riddle-progress" class="h-full bg-gradient-to-r from-blush-400 to-blush-600 transition-all duration-500 rounded-full" style="width: 10%"></div>
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-3 animate-float-slow">💌</div>
+                        <h3 id="riddle-question" class="font-serif text-xl sm:text-2xl font-bold text-burgundy leading-relaxed">
+                            Memuat teka-teki manis...
+                        </h3>
+                    </div>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="riddle-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+                    <!-- Layar Selesai Teka-Teki -->
+                    <div id="riddle-finished" class="hidden text-center py-6 space-y-4">
+                        <div class="text-6xl animate-bounce">🏆💖</div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Semua Teka-Teki Terpecahkaan!</h3>
+                        <p id="riddle-final-msg" class="text-burgundy/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed"></p>
+                        <button onclick="resetRiddles(event)" class="btn-romantic px-6 py-3 rounded-2xl font-semibold text-sm inline-flex items-center gap-2 mt-2 cursor-pointer">
+                            <span>🔄</span> Main Lagi Bareng
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: SEBERAPA KOMPAK KITA? (SYNC TEST REAL-TIME) -->
+            <div id="panel-quiz" class="game-panel hidden animate-bounce-in">
+                <div class="glass-card rounded-[2rem] p-5 sm:p-8 max-w-2xl mx-auto text-center">
+                    <div id="quiz-turn-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100 text-blush-700 text-xs sm:text-sm font-bold mb-4">
+                        <span>Sync Test</span> • <span id="quiz-sync-status">Pilih jawabanmu</span>
+                    </div>
+
+                    <div id="quiz-active-area">
+                        <div class="flex items-center justify-between text-xs text-burgundy/70 font-medium mb-2">
+                            <span id="quiz-progress-text">Pertanyaan 1 / 5</span>
+                            <span>Kompak: <span id="quiz-match-count" class="font-bold text-blush-600">0</span></span>
+                        </div>
+                        <h3 id="quiz-question" class="font-serif text-xl sm:text-2xl font-bold text-burgundy mb-2 leading-relaxed"></h3>
+                        <p id="quiz-instruction" class="text-xs sm:text-sm text-blush-600 font-medium mb-6">
+                            Jawaban kalian akan terbuka bersamaan setelah dua-duanya memilih!
+                        </p>
+
+                        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+                        <!-- Reveal Box setelah keduanya memilih -->
+                        <div id="quiz-reveal-box" class="hidden mt-4 p-4 rounded-2xl bg-white/85 border border-blush-200 space-y-3 animate-bounce-in">
+                            <p id="quiz-reveal-title" class="font-serif text-lg font-bold text-burgundy"></p>
+                            <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+                                <div class="p-3 rounded-xl bg-blush-50 border border-blush-100">
+                                    <div id="reveal-p1-name" class="font-bold text-blush-700 mb-1">Player 1</div>
+                                    <div id="reveal-p1-ans" class="text-burgundy font-medium">-</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-blush-50 border border-blush-100">
+                                    <div id="reveal-p2-name" class="font-bold text-blush-700 mb-1">Player 2</div>
+                                    <div id="reveal-p2-ans" class="text-burgundy font-medium">-</div>
+                                </div>
+                            </div>
+                            <button onclick="nextQuizQuestion()" class="btn-romantic px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-pointer">
+                                Pertanyaan Berikutnya ✨
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Layar Hasil Chemistry -->
+                    <div id="quiz-result" class="hidden py-6 space-y-4">
+                        <div class="text-5xl animate-bounce">💑✨</div>
+                        <p class="text-xs uppercase tracking-widest font-bold text-blush-600">Skor Chemistry Kalian</p>
+                        <div id="quiz-score-percent" class="font-serif text-5xl sm:text-6xl font-bold text-burgundy">100%</div>
+                        <h3 id="quiz-result-title" class="font-serif text-xl sm:text-2xl font-bold text-blush-600"></h3>
+                        <p id="quiz-result-msg" class="text-sm sm:text-base text-burgundy/80 max-w-md mx-auto leading-relaxed"></p>
+                        <button onclick="resetQuiz(event)" class="btn-romantic px-6 py-3 rounded-2xl font-semibold text-sm inline-flex items-center gap-2 mt-3 cursor-pointer">
+                            <span>🔄</span> Main Putaran Baru
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: PAPAN APRESIASI & TANTANGAN (FLIP CARDS) -->
+            <div id="panel-cards" class="game-panel hidden animate-bounce-in">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-5">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">Papan Kejutan Kecil</h3>
+                        <p class="text-xs sm:text-sm text-burgundy/75 mt-1">Ketuk kartu untuk membuka apresiasi atau tantangan manis—otomatis terbuka juga di layarnya!</p>
+                    </div>
+
+                    <div id="cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5"></div>
+
+                    <div class="text-center mt-6">
+                        <button onclick="shuffleLoveCards(event)" class="glass-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-burgundy hover:bg-white shadow-sm transition inline-flex items-center gap-2 cursor-pointer">
+                            <span>🔀</span> Acak Kartu Kejutan Baru
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: SENTUH HATI BERSAMA (LOVE METER CO-OP) -->
+            <div id="panel-meter" class="game-panel hidden animate-bounce-in">
+                <div class="glass-card rounded-[2rem] p-6 sm:p-10 max-w-xl mx-auto text-center">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mb-2">Kumpulkan Hangatnya Berdua</h3>
+                    <p class="text-xs sm:text-sm text-burgundy/75 mb-6">
+                        Ketuk tombol hati di bawah ini bersama-sama dari layar masing-masing untuk mengisi tangki kasih sampai 100% 💓
+                    </p>
+
+                    <!-- Love Meter Bar -->
+                    <div class="relative w-full h-8 bg-blush-100 rounded-full overflow-hidden p-1 shadow-inner mb-3">
+                        <div id="meter-bar" class="h-full bg-gradient-to-r from-blush-400 via-blush-500 to-rose-600 rounded-full transition-all duration-300 flex items-center justify-end pr-2" style="width: 0%">
+                            <span id="meter-bar-emoji" class="text-xs text-white hidden">✨</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-bold text-blush-700 mb-6 px-1">
+                        <span id="meter-percent">0%</span>
+                        <span id="meter-count">0 Ketukan Hati</span>
+                    </div>
+
+                    <!-- Pesan Dinamis -->
+                    <div class="min-h-[68px] flex items-center justify-center bg-white/70 border border-blush-100 rounded-2xl p-4 mb-7">
+                        <p id="meter-message" class="font-serif italic text-base sm:text-lg text-burgundy">
+                            "Di tengah sibuknya hari, ayo sentuh hati ini untuk saling kirim hangat..."
+                        </p>
+                    </div>
+
+                    <!-- Tombol Hati Besar -->
+                    <button id="btn-tap-heart" onclick="tapHeart(event)" class="relative mx-auto w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-blush-400 to-blush-600 text-white shadow-[0_14px_35px_rgba(225,29,88,0.45)] flex items-center justify-center text-6xl sm:text-7xl transition-transform active:scale-90 hover:scale-105 cursor-pointer select-none">
+                        <span id="heart-icon">💖</span>
+                    </button>
+
+                    <div id="meter-reset-wrap" class="hidden mt-6">
+                        <button onclick="resetMeter(event)" class="btn-romantic px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+                            <span>🔄</span> Isi Ulang Tangki Hati
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- =========================================
+         PEMUTAR MUSIK LATAR AESTHETIC ("About You" - OST 3726 MDPL)
+         ========================================= -->
+    <div id="music-player" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md glass-card rounded-2xl p-3 border border-blush-200/80 shadow-xl">
+        <div class="flex items-center gap-3">
+            <!-- Tombol Play/Pause -->
+            <button id="btn-music-play" onclick="toggleMusicPlay()" class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-blush-400 to-blush-600 text-white flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition cursor-pointer" title="Putar / Jeda Musik">
+                <span id="music-play-icon" class="text-sm ml-0.5">▶</span>
+            </button>
+
+            <!-- Info Lagu & Progress -->
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p id="music-title" class="text-xs sm:text-sm font-bold text-burgundy truncate leading-tight">About You (OST 3726 MDPL)</p>
+                        <p id="music-subtitle" class="text-[10px] sm:text-[11px] text-blush-600 truncate">Instrumental Ambient • Sentuh ▶ untuk mulai</p>
+                    </div>
+                    <!-- Equalizer Animasi -->
+                    <div id="music-eq" class="flex items-end gap-[2.5px] h-5 shrink-0 px-1" aria-hidden="true">
+                        <span class="eq-bar eq-bar-1"></span>
+                        <span class="eq-bar eq-bar-2"></span>
+                        <span class="eq-bar eq-bar-3"></span>
+                        <span class="eq-bar eq-bar-4"></span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar (aktif untuk file MP3 sendiri) -->
+                <div id="mp3-progress-wrap" class="hidden items-center gap-2 mt-1.5">
+                    <span id="mp3-cur-time" class="text-[9px] text-burgundy/60 font-medium">0:00</span>
+                    <input id="mp3-progress" type="range" min="0" max="100" value="0" class="romantic-range flex-1" oninput="seekMp3(this.value)">
+                    <span id="mp3-dur-time" class="text-[9px] text-burgundy/60 font-medium">0:00</span>
+                </div>
+
+                <!-- Kontrol Volume & Upload MP3 -->
+                <div class="flex items-center justify-between gap-2 mt-1.5">
+                    <div class="flex items-center gap-1.5 flex-1 max-w-[115px]">
+                        <span class="text-[11px]">🎵</span>
+                        <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.5" class="romantic-range w-full" oninput="setMusicVolume(this.value)" title="Volume Musik">
+                    </div>
+                    <label for="mp3-upload" class="text-[10px] font-semibold text-blush-700 bg-blush-100 hover:bg-blush-200 px-2.5 py-1 rounded-full cursor-pointer transition shrink-0 flex items-center gap-1">
+                        <span>📂</span>
+                        <span>Pilih Musik terserahh</span>
+                    </label>
+                    <input id="mp3-upload" type="file" accept="audio/mp3,audio/mpeg,audio/*" class="hidden" onchange="handleMp3Upload(event)">
+                </div>
+            </div>
+        </div>
+        <audio id="mp3-audio" loop></audio>
+    </div>
+
+    <!-- MODAL APRESIASI TEKA-TEKI -->
+    <div id="riddle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy/40 backdrop-blur-sm">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-8 max-w-md w-full text-center animate-bounce-in relative">
+            <div id="modal-emoji" class="text-5xl sm:text-6xl mb-3">🥰</div>
+            <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2"></div>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-burgundy mb-2"></h3>
+            <p id="modal-msg" class="text-sm sm:text-base text-burgundy/85 leading-relaxed mb-6"></p>
+            <button onclick="nextRiddle(event)" class="btn-romantic w-full py-3.5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                Lanjut Teka-Teki Berikutnyaaaa
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Manis -->
+    <footer class="relative z-10 w-full text-center py-3 px-4 text-xs text-burgundy/55 mb-20">
+        Dibuat dengan hangat untuk momen kecil kitaaa❤️
+    </footer>
+
+    <!-- =========================================================
+         LOGIKA FIREBASE REAL-TIME & MINI-GAME
+         ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* =========================================================
+           INISIALISASI FIREBASE (Dengan Fallback Mode Lokal)
+           ========================================================= */
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kisah-kita-app';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isOnlineMode = false;
+
+        async function initFirebase() {
+            const lobbyStatus = document.getElementById('lobby-status');
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    isOnlineMode = true;
+                    lobbyStatus.textContent = "Terhubung! Buat room baru atau masukkan kode untuk mulai berdua ✨";
+                } else {
+                    lobbyStatus.textContent = "Mode ruang instan aktif — buat room atau langsung masuk!";
+                }
+            } catch (err) {
+                console.warn("Firebase fallback ke lokal:", err);
+                lobbyStatus.textContent = "Mode ruang instan aktif — buat room atau langsung masuk!";
+            }
+        }
+
+        /* =========================================================
+           STATE GLOBAL PERMAINAN
+           ========================================================= */
+        let myName = "Kamu";
+        let myRole = "p1"; // 'p1' atau 'p2'
+        let roomCode = "";
+        let roomUnsub = null;
+        let lastHugTimestamp = 0;
+
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        // Data State Room Tersinkronisasi
+        let roomState = {
+            p1Name: "Kamu",
+            p2Name: "Sayang",
+            p2Joined: false,
+            riddleIdx: 0,
+            riddleScore: 0,
+            riddleModal: null, // { isCorrect, byName, title, msg }
+            quizIdx: 0,
+            quizMatches: 0,
+            quizP1Choice: null,
+            quizP2Choice: null,
+            quizRevealed: false,
+            cardIndices: [0, 1, 2, 3, 4, 5],
+            cardFlips: [false, false, false, false, false, false],
+            meterCount: 0,
+            lastHug: null
+        };
+
+        // Toast Apresiasi Netral & Bikin Baper
+        const appreciationToasts = [
+            "Di tengah jadwal yang padat, kamu tetap jadi tempat pulang yang paling tenang ✨",
+            "Meski nggak tiap hari ketemu, rasa nyaman ke kamu nggak pernah berubah ❤️",
+            "Terima kasih sudah menyempatkan waktu kecil di hari hari muu 🥰",
+            "Sederhana tapi bikin hati adem, persis seperti obrolan kita 💖",
+            "Semoga sisa harimu ringan dan selalu ada alasan untuk tersenyum ya 🌹",
+            "Nggak perlu selalu lama, yang penting kita masih saling ada 🍯",
+            "Kehadiranmu itu selalu jadi jeda paling manis di antara semua kesibukan 💕"
+        ];
+
+        /* =========================================================
+           DATA TEKA-TEKI CINTA (10 Teka-teki Netral & Bikin Baper)
+           ========================================================= */
+        const riddlesData = [
+            {
+                q: "Rumah, rumah apa yang paling bikin tenang setelah hari yang panjang?",
+                opts: ["Rumah mewah bertingkat", "Rumah di tepi pantai", "Pulang ke obrolan dan kehadiranmu", "Rumah pohon"],
+                ans: 2,
+                rightMsg: "Bener banget! Sesibuk apapun harinya, kalau akhirnya bisa cerita ke kamu, rasanya langsung lega.",
+                wrongMsg: "Hihi belum tepat, tapi tenang… rasa pulang paling nyaman tetap ada saat bareng kamu!"
+            },
+            {
+                q: "Apa bedanya kamu sama jeda istirahat di tengah jadwal padat?",
+                opts: ["Sama-sama sebentar", "Jeda cuma bikin lega, kamu bikin betah", "Jeda ada jamnya", "Nggak ada bedanya"],
+                ans: 1,
+                rightMsg: "Ahay! Salting nggak tuh? Istirahat cuma ngilangin capek, tapi kamu ngasih alasan buat senyum lagi.",
+                wrongMsg: "Walaupun salah tebak, di mataku kamu tetap jadi jeda terbaik di setiap hari sibuk!"
+            },
+            {
+                q: "Awan, awan apa yang diam-diam selalu bikin hati hangat?",
+                opts: ["Awan mendung", "Awan kumulonimbus", "Awanna be with you", "Awan putih"],
+                ans: 2,
+                rightMsg: "I wanna be with you too! Meski nggak selalu ketemu setiap hari, rasanya tetap dekat ❤️",
+                wrongMsg: "Nggak apa-apa salah, yang penting aku tetap 'awanna be with you'!"
+            },
+            {
+                q: "Kopi apa yang rasanya paling manis sedunia walaupun tanpa gula?",
+                opts: ["Kopi susu gula aren", "Kopilihan hatiku", "Kopi hitam pahit", "Kopi sachet"],
+                ans: 1,
+                rightMsg: "Cieee! Kamu itu kopi paling hangat yang bikin semangat bahkan sebelum hari dimulai.",
+                wrongMsg: "Tenang aja, mau kopi apa pun tetap manis kalau dinikmati sambil ingat kamu."
+            },
+            {
+                q: "Panda, panda apa yang selalu bikin senyum sendiri pas lagi capek?",
+                opts: ["Panda makan bambu", "Pandangin foto atau senyum kamu", "Panda tidur", "Panda raksasa"],
+                ans: 1,
+                rightMsg: "Serius deh, lihat kamu tersenyum itu obat penat paling ampuh sedunia!",
+                wrongMsg: "Hampir benar! Tapi yang pasti aku selalu senang kalau bisa pandangin kamu."
+            },
+            {
+                q: "Cuka, cuka apa yang paling bikin hati meleleh tanpa sadar?",
+                opts: ["Cuka apel", "Cuka makan bakso", "Cuka sama perhatian kecilmu", "Cuka merah"],
+                ans: 2,
+                rightMsg: "Hal-hal kecil yang kamu lakuin di sela kesibukan itu selalu berhasil bikin hati hangat.",
+                wrongMsg: "Salah dikit nggak masalah, perhatianmu tetap selalu bikin meleleh!"
+            },
+            {
+                q: "Minyak, minyak apa yang selalu bikin hati tenang dan damai?",
+                opts: ["Minyak kayu putih", "Minyak goreng", "Minyaksikan kamu baik-baik saja", "Minyak wangi"],
+                ans: 2,
+                rightMsg: "Tahu kamu sehat, tenang, dan bahagia hari ini saja sudah cukup bikin hatiku ikut lega.",
+                wrongMsg: "Yang penting bagiku selalu bisa menyaksikan kamu tersenyum!"
+            },
+            {
+                q: "Sabun, sabun apa yang paling sering bikin salting?",
+                opts: ["Sabun mandi wangi", "Sabun cuci piring", "Sabuntai ngobrol santai berdua", "Sabun cair"],
+                ans: 2,
+                rightMsg: "Bersantai dan ngobrol ringan sama kamu tanpa buru-buru itu selalu terasa istimewa.",
+                wrongMsg: "Hihi, nggak tepat tapi tetap gemes banget usaha kamu menjawab!"
+            },
+            {
+                q: "Kucing, kucing apa yang paling manis dan nggak pernah ngebosenin?",
+                opts: ["Kucing anggora", "Kucing persia", "Kucingta kamu pelan-pelan tapi pasti", "Kucing oren"],
+                ans: 2,
+                rightMsg: "Meow! Nggak perlu terburu-buru, yang penting kita terus saling menjaga ya 🐾❤️",
+                wrongMsg: "Gemes banget salahnya! Pokoknya aku selalu menghargai setiap waktu bersamamu!"
+            },
+            {
+                q: "Gula, gula apa yang nggak bikin diabetes tapi selalu bikin rindu?",
+                opts: ["Gula pasir", "Gula merah", "Gula-gula (gulir) kenangan kecil kita", "Gula batu"],
+                ans: 2,
+                rightMsg: "Selamat! Semua teka-teki sudah selesai. Terima kasih sudah meluangkan waktu manis ini ❤️",
+                wrongMsg: "Apapun jawabannya, setiap momen kecil bareng kamu selalu bikin ingin diulang!"
+            }
+        ];
+
+        /* =========================================================
+           DATA SYNC TEST (Seberapa Kompak Kita)
+           ========================================================= */
+        const quizQuestions = [
+            { q: "Kalau akhirnya kita punya waktu luang seharian, aktivitas paling nyaman adalah?", opts: ["Nonton film santai sambil ngobrol", "Jalan cari makan hangat kesukaan", "Duduk tenang di tempat sejuk & adem", "Main game ringan & ketawa bareng"] },
+            { q: "Minuman atau camilan paling pas buat nemenin obrolan sore?", opts: ["Kopi & dessert manis", "Bakso / makanan berkuah hangat", "Martabak manis / terang bulan", "Es krim atau minuman segar"] },
+            { q: "Bentuk perhatian kecil yang paling bikin hati tenang di tengah hari sibuk?", opts: ["Pesan singkat 'jangan lupa makan ya'", "Dengerin cerita tanpa nyela", "Saling kasih waktu buat istirahat", "Apresiasi sederhana setelah lelah"] },
+            { q: "Hal kecil dari pasangan yang paling gampang bikin senyum sendiri?", opts: ["Cara tertawanya", "Perhatiannya yang nggak terduga", "Ekspresi lucunya pas lagi fokus", "Ketenangan yang dia bawa"] },
+            { q: "Suasana kencan sederhana yang paling bikin betah?", opts: ["Sore hari menikmati langit senja", "Malam tenang dengan lagu favorit", "Kulineran santai tanpa buru-buru", "Ngobrol panjang dari hati ke hati"] }
+        ];
+
+        /* =========================================================
+           DATA KARTU APRESIASI & TANTANGAN (Netral & Bikin Baper)
+           ========================================================= */
+        const loveCardsPool = [
+            { icon: "🫶", title: "Apresiasi Hari Ini", desc: "Katakan padanya: 'Terima kasih ya sudah bertahan dan melakukan yang terbaik hari ini. Aku bangga sama kamu.'" },
+            { icon: "☕", title: "Jeda Sejenak", desc: "Ingatkan dia untuk minum air putih dan menarik napas pelan—biar kesibukan hari ini nggak terlalu berat." },
+            { icon: "💬", title: "3 Hal yang Disuka", desc: "Sebutkan 3 hal kecil dari dirinya yang paling sering bikin kamu tersenyum diam-diam." },
+            { icon: "🌙", title: "Pesan Sebelum Tidur", desc: "Kirim satu kalimat singkat yang hangat untuk dibaca sebelum dia tidur malam ini." },
+            { icon: "🌹", title: "Rasa Nyaman", desc: "Meski nggak tiap hari ketemu, ingatkan bahwa tempat paling nyaman buat cerita tetap ada pada dirinya." },
+            { icon: "🎵", title: "Lagu Untukmu", desc: "Bagikan satu judul lagu yang kalau diputar selalu langsung mengingatkanmu padanya." },
+            { icon: "🥰", title: "Pujian Tulus", desc: "Beri satu pujian sederhana yang tulus—entah tentang senyumnya, usahanya, atau kebaikannya." },
+            { icon: "✨", title: "Rencana Kecil", desc: "Sebutkan satu hal sederhana yang ingin kalian lakukan bersama begitu jadwal sama-sama luang." },
+            { icon: "🤍", title: "Tanpa Tuntut", desc: "Terima kasih sudah saling mengerti saat masing-masing lagi sibuk, tanpa pernah mengurangi rasa sayang." }
+        ];
+
+        /* =========================================================
+           PEMUTAR MUSIK LATAR ("About You" OST 3726 MDPL)
+           - Opsi A: Instrumental Ambient Piano/Synth Lembut (Web Audio API)
+           - Opsi B: Upload file MP3 sendiri
+           ========================================================= */
+        let isMusicPlaying = false;
+        let usingCustomMp3 = false;
+        let ambientInterval = null;
+        let musicVolume = 0.5;
+        let ambientStep = 0;
+
+        // Progresi chord lembut bernuansa sendu-romantis (D - Bm - G - A)
+        const ambientChords = [
+            [146.83, 220.00, 293.66, 369.99, 440.00], // Dmaj7
+            [123.47, 185.00, 246.94, 293.66, 369.99], // Bm7
+            [98.00,  146.83, 196.00, 246.94, 293.66], // Gmaj7
+            [110.00, 164.81, 220.00, 277.18, 329.63]  // A
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playAmbientChord(freqs) {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = idx === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f, now);
+
+                    const peak = (idx === 0 ? 0.045 : 0.022) * musicVolume;
+                    gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), now + 0.9 + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + 4.6);
+                });
+            } catch (e) { /* Abaikan jika browser memblokir */ }
+        }
+
+        function startAmbient() {
+            if (ambientInterval) clearInterval(ambientInterval);
+            playAmbientChord(ambientChords[ambientStep % ambientChords.length]);
+            ambientStep++;
+            ambientInterval = setInterval(() => {
+                playAmbientChord(ambientChords[ambientStep % ambientChords.length]);
+                ambientStep++;
+            }, 4000);
+        }
+
+        function stopAmbient() {
+            if (ambientInterval) {
+                clearInterval(ambientInterval);
+                ambientInterval = null;
+            }
+        }
+
+        function updateMusicUI() {
+            document.getElementById('music-play-icon').textContent = isMusicPlaying ? '❚❚' : '▶';
+            document.getElementById('music-play-icon').className = isMusicPlaying ? 'text-xs' : 'text-sm ml-0.5';
+            const eq = document.getElementById('music-eq');
+            if (isMusicPlaying) eq.classList.add('eq-playing');
+            else eq.classList.remove('eq-playing');
+        }
+
+        window.toggleMusicPlay = () => {
+            initAudio();
+            const mp3Audio = document.getElementById('mp3-audio');
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                if (usingCustomMp3) mp3Audio.pause();
+                else stopAmbient();
+                document.getElementById('music-subtitle').textContent = usingCustomMp3 ? 'File MP3 dijeda' : 'Instrumental Ambient • Dijeda';
+            } else {
+                isMusicPlaying = true;
+                if (usingCustomMp3) {
+                    mp3Audio.volume = musicVolume;
+                    mp3Audio.play().catch(() => {});
+                    document.getElementById('music-subtitle').textContent = 'Memutar file MP3 pilihanmu';
+                } else {
+                    startAmbient();
+                    document.getElementById('music-subtitle').textContent = 'Instrumental Ambient • Sedang diputar';
+                }
+            }
+            updateMusicUI();
+        };
+
+        window.setMusicVolume = (val) => {
+            musicVolume = parseFloat(val);
+            const mp3Audio = document.getElementById('mp3-audio');
+            if (mp3Audio) mp3Audio.volume = musicVolume;
+        };
+
+        window.handleMp3Upload = (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            stopAmbient();
+            const mp3Audio = document.getElementById('mp3-audio');
+            const objectUrl = URL.createObjectURL(file);
+            mp3Audio.src = objectUrl;
+            mp3Audio.volume = musicVolume;
+            usingCustomMp3 = true;
+
+            document.getElementById('music-title').textContent = file.name.replace(/\.[^/.]+$/, "");
+            document.getElementById('music-subtitle').textContent = 'Memutar file MP3 pilihanmu';
+            document.getElementById('mp3-progress-wrap').classList.remove('hidden');
+            document.getElementById('mp3-progress-wrap').classList.add('flex');
+
+            isMusicPlaying = true;
+            mp3Audio.play().catch(() => {});
+            updateMusicUI();
+            showToast("Lagu berhasil dimuat! Selamat menikmati berdua 🎵");
+        };
+
+        window.seekMp3 = (val) => {
+            const mp3Audio = document.getElementById('mp3-audio');
+            if (mp3Audio.duration) {
+                mp3Audio.currentTime = (val / 100) * mp3Audio.duration;
+            }
+        };
+
+        function formatSec(sec) {
+            if (!sec || isNaN(sec)) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        const mp3AudioEl = document.getElementById('mp3-audio');
+        mp3AudioEl.addEventListener('timeupdate', () => {
+            if (!mp3AudioEl.duration) return;
+            const pct = (mp3AudioEl.currentTime / mp3AudioEl.duration) * 100;
+            document.getElementById('mp3-progress').value = pct;
+            document.getElementById('mp3-cur-time').textContent = formatSec(mp3AudioEl.currentTime);
+            document.getElementById('mp3-dur-time').textContent = formatSec(mp3AudioEl.duration);
+        });
+
+        /* =========================================================
+           EFEK SUARA INTERAKSI (Web Audio API)
+           ========================================================= */
+        function playTone(freq, duration = 0.15, type = 'sine', volume = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playClickSound() { playTone(523.25, 0.1, 'sine', 0.07); }
+        function playSuccessSound() {
+            if (!soundEnabled) return;
+            playTone(523.25, 0.22, 'sine', 0.09);
+            setTimeout(() => playTone(659.25, 0.22, 'sine', 0.09), 90);
+            setTimeout(() => playTone(783.99, 0.35, 'sine', 0.11), 180);
+        }
+        function playHeartBurstSound() {
+            if (!soundEnabled) return;
+            playTone(659.25, 0.18, 'triangle', 0.08);
+            setTimeout(() => playTone(987.77, 0.3, 'sine', 0.08), 70);
+        }
+
+        window.toggleSound = () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playClickSound();
+        };
+
+        /* =========================================================
+           ANIMASI HATI MELAYANG, HEART BURST & TOAST
+           ========================================================= */
+        function createBackgroundHearts() {
+            const container = document.getElementById('bg-hearts');
+            const emojis = ['❤️', '💖', '💕', '✨', '🌹', '💗'];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-heart';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                el.style.animationDuration = (Math.random() * 8 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        function spawnHeartBurst(x, y, count = 14) {
+            const emojis = ['❤️', '💖', '🥰', '✨', '💕', '🌹'];
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('span');
+                p.className = 'burst-particle';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                document.body.appendChild(p);
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const velocity = 70 + Math.random() * 110;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 40;
+                const rot = (Math.random() - 0.5) * 120;
+
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(0.5) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.2) rotate(${rot}deg)`, opacity: 0 }
+                ], {
+                    duration: 850 + Math.random() * 300,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                }).onfinish = () => p.remove();
+            }
+        }
+
+        function showToast(customMsg = null) {
+            const container = document.getElementById('toast-container');
+            const msg = customMsg || appreciationToasts[Math.floor(Math.random() * appreciationToasts.length)];
+            const toast = document.createElement('div');
+            toast.className = 'glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-burgundy shadow-lg animate-bounce-in text-center';
+            toast.textContent = msg;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 2800);
+        }
+
+        /* =========================================================
+           SINKRONISASI FIRESTORE ROOM
+           ========================================================= */
+        function genRoomCode() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let res = "";
+            for (let i = 0; i < 5; i++) res += chars[Math.floor(Math.random() * chars.length)];
+            return res;
+        }
+
+        function getRoomRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'kisahKitaRooms', code);
+        }
+
+        async function syncPatch(patch) {
+            Object.assign(roomState, patch);
+            renderAll();
+            if (isOnlineMode && currentUser && roomCode) {
+                try {
+                    await updateDoc(getRoomRef(roomCode), patch);
+                } catch (e) {
+                    console.warn("Gagal sync patch:", e);
+                }
+            }
+        }
+
+        function subscribeRoom(code) {
+            if (!isOnlineMode || !currentUser) return;
+            if (roomUnsub) roomUnsub();
+            roomUnsub = onSnapshot(getRoomRef(code), (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+
+                // Deteksi pelukan baru dari pasangan
+                if (data.lastHug && data.lastHug.ts > lastHugTimestamp) {
+                    lastHugTimestamp = data.lastHug.ts;
+                    if (data.lastHug.byRole !== myRole) {
+                        playHeartBurstSound();
+                        spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 22);
+                        showToast(`🫂 ${data.lastHug.byName} mengirim pelukan hangat buat kamu!`);
+                    }
+                }
+
+                roomState = { ...roomState, ...data };
+                renderAll();
+            }, (err) => {
+                console.warn("Snapshot error:", err);
+            });
+        }
+
+        window.createRoom = async (e) => {
+            initAudio();
+            playSuccessSound();
+            const val = document.getElementById('input-my-name').value.trim();
+            myName = val || "Kamu";
+            myRole = "p1";
+            roomCode = genRoomCode();
+
+            roomState = {
+                p1Name: myName,
+                p2Name: "Sayang",
+                p2Joined: false,
+                riddleIdx: 0,
+                riddleScore: 0,
+                riddleModal: null,
+                quizIdx: 0,
+                quizMatches: 0,
+                quizP1Choice: null,
+                quizP2Choice: null,
+                quizRevealed: false,
+                cardIndices: [0, 1, 2, 3, 4, 5],
+                cardFlips: [false, false, false, false, false, false],
+                meterCount: 0,
+                lastHug: null
+            };
+
+            if (isOnlineMode && currentUser) {
+                try {
+                    await setDoc(getRoomRef(roomCode), roomState);
+                    subscribeRoom(roomCode);
+                } catch (err) {
+                    console.warn("Gagal buat room:", err);
+                }
+            }
+
+            document.getElementById('display-room-code').textContent = roomCode;
+            document.getElementById('ingame-room-code').textContent = roomCode;
+            document.getElementById('view-setup').classList.add('hidden');
+            document.getElementById('view-waiting').classList.remove('hidden');
+            if (e) spawnHeartBurst(e.clientX, e.clientY, 16);
+        };
+
+        window.joinRoom = async (e) => {
+            initAudio();
+            const codeInput = document.getElementById('input-room-code').value.trim().toUpperCase();
+            if (!codeInput) {
+                showToast("Masukkan kode room dulu yaaaa 💕");
+                return;
+            }
+            const val = document.getElementById('input-my-name').value.trim();
+            myName = val || "Sayang";
+            myRole = "p2";
+            roomCode = codeInput;
+
+            if (isOnlineMode && currentUser) {
+                try {
+                    const snap = await getDoc(getRoomRef(roomCode));
+                    if (!snap.exists()) {
+                        showToast("Kode room belum ditemukan, coba cek lagi ya!");
+                        return;
+                    }
+                    roomState = { ...roomState, ...snap.data(), p2Name: myName, p2Joined: true };
+                    await updateDoc(getRoomRef(roomCode), { p2Name: myName, p2Joined: true });
+                    subscribeRoom(roomCode);
+                } catch (err) {
+                    console.warn("Gagal gabung:", err);
+                }
+            }
+
+            playSuccessSound();
+            if (e) spawnHeartBurst(e.clientX, e.clientY, 20);
+            window.enterGameNow();
+        };
+
+        window.enterGameNow = () => {
+            playClickSound();
+            document.getElementById('view-setup').classList.add('hidden');
+            document.getElementById('view-waiting').classList.add('hidden');
+            document.getElementById('view-game').classList.remove('hidden');
+            document.getElementById('btn-back-setup').classList.remove('hidden');
+            document.getElementById('btn-send-hug').classList.remove('hidden');
+            document.getElementById('ingame-room-code').textContent = roomCode || "LOKAL";
+            renderAll();
+            showToast("Selamat menikmati jeda manis ini berdua 💕");
+        };
+
+        window.leaveRoom = () => {
+            playClickSound();
+            if (roomUnsub) { roomUnsub(); roomUnsub = null; }
+            document.getElementById('view-game').classList.add('hidden');
+            document.getElementById('view-waiting').classList.add('hidden');
+            document.getElementById('view-setup').classList.remove('hidden');
+            document.getElementById('btn-back-setup').classList.add('hidden');
+            document.getElementById('btn-send-hug').classList.add('hidden');
+        };
+
+        window.copyRoomCode = () => {
+            if (!roomCode) return;
+            const temp = document.createElement('textarea');
+            temp.value = roomCode;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+            playClickSound();
+            showToast(`Kode room ${roomCode} berhasil disalin! 📋`);
+        };
+
+        window.shareToWhatsApp = () => {
+            const text = `Hai! Lagi ada waktu luang sebentar? Yuk masuk ke ruang kecil kita di Kisah Kita 💕\n\nKode Room: *${roomCode}*`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        };
+
+        window.sendHug = async (e) => {
+            playHeartBurstSound();
+            if (e) spawnHeartBurst(e.clientX, e.clientY, 16);
+            showToast("Pelukan hangat terkirim! 🫂💖");
+            const payload = { byRole: myRole, byName: myName, ts: Date.now() };
+            lastHugTimestamp = payload.ts;
+            await syncPatch({ lastHug: payload });
+        };
+
+        window.switchTab = (tabName) => {
+            playClickSound();
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('nav-tab-active');
+                btn.classList.add('text-burgundy', 'hover:bg-blush-100/70');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('nav-tab-active');
+            activeBtn.classList.remove('text-burgundy', 'hover:bg-blush-100/70');
+            if (Math.random() > 0.45) showToast();
+        };
+
+        /* =========================================================
+           RENDER SEMUA KOMPONEN DARI STATE
+           ========================================================= */
+        function renderAll() {
+            const p1 = roomState.p1Name || "Kamu";
+            const p2 = roomState.p2Name || "Sayang";
+            document.getElementById('header-couple-names').textContent = `${p1} ❤️ ${p2}`;
+
+            const statusDot = document.getElementById('status-dot');
+            const partnerDot = document.getElementById('partner-dot');
+            const partnerText = document.getElementById('partner-status-text');
+            if (roomState.p2Joined) {
+                statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+                partnerDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                partnerText.textContent = `${p1} & ${p2} terhubung`;
+            } else {
+                statusDot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+                partnerDot.className = "w-2 h-2 rounded-full bg-amber-400";
+                partnerText.textContent = "Menunggu dia bergabung…";
+            }
+
+            renderRiddle();
+            renderQuiz();
+            renderCards();
+            renderMeter();
+        }
+
+        /* =========================================================
+           MODE 1: TEKA-TEKI CINTA
+           ========================================================= */
+        function renderRiddle() {
+            const idx = roomState.riddleIdx || 0;
+            const score = roomState.riddleScore || 0;
+            const finishedEl = document.getElementById('riddle-finished');
+            const optsWrap = document.getElementById('riddle-options');
+            const qWrap = document.getElementById('riddle-question').parentElement;
+
+            document.getElementById('riddle-score').textContent = score;
+
+            if (idx >= riddlesData.length) {
+                optsWrap.classList.add('hidden');
+                qWrap.classList.add('hidden');
+                finishedEl.classList.remove('hidden');
+                document.getElementById('riddle-final-msg').textContent =
+                    `Skor Manis kalian ${score}/100! Lebih dari angka, meluangkan waktu sebentar seperti ini sudah sangat berarti. ❤️`;
+                document.getElementById('riddle-modal').classList.add('hidden');
+                document.getElementById('riddle-modal').classList.remove('flex');
+                return;
+            }
+
+            optsWrap.classList.remove('hidden');
+            qWrap.classList.remove('hidden');
+            finishedEl.classList.add('hidden');
+
+            const item = riddlesData[idx];
+            document.getElementById('riddle-counter').textContent = `Teka-teki ${idx + 1} dari ${riddlesData.length}`;
+            document.getElementById('riddle-progress').style.width = `${((idx + 1) / riddlesData.length) * 100}%`;
+            document.getElementById('riddle-question').textContent = item.q;
+
+            optsWrap.innerHTML = '';
+            item.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full p-4 rounded-2xl bg-white/90 hover:bg-blush-50 border border-blush-200 hover:border-blush-400 text-burgundy font-medium text-sm sm:text-base transition text-left flex items-center gap-3 shadow-sm cursor-pointer';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-blush-100 text-blush-700 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+                btn.onclick = (e) => answerRiddle(i, e);
+                optsWrap.appendChild(btn);
+            });
+
+            // Modal sync
+            const modal = document.getElementById('riddle-modal');
+            if (roomState.riddleModal) {
+                const m = roomState.riddleModal;
+                document.getElementById('modal-emoji').textContent = m.isCorrect ? '🥰💖' : '🌹😊';
+                const badge = document.getElementById('modal-badge');
+                badge.textContent = m.isCorrect ? `Tepat! (${m.byName})` : `Tetap Manis! (${m.byName})`;
+                badge.className = m.isCorrect
+                    ? 'inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-green-100 text-green-700'
+                    : 'inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-blush-100 text-blush-700';
+                document.getElementById('modal-title').textContent = m.title;
+                document.getElementById('modal-msg').textContent = m.msg;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        async function answerRiddle(selectedIdx, e) {
+            const item = riddlesData[roomState.riddleIdx];
+            const isCorrect = selectedIdx === item.ans;
+            if (isCorrect) {
+                playSuccessSound();
+                spawnHeartBurst(e.clientX, e.clientY, 18);
+            } else {
+                playHeartBurstSound();
+                spawnHeartBurst(e.clientX, e.clientY, 10);
+            }
+            const nextScore = isCorrect ? (roomState.riddleScore || 0) + 10 : (roomState.riddleScore || 0);
+            await syncPatch({
+                riddleScore: nextScore,
+                riddleModal: {
+                    isCorrect,
+                    byName: myName,
+                    title: isCorrect ? `Hebat banget, ${myName}!` : 'Nggak apa-apa kok!',
+                    msg: isCorrect ? item.rightMsg : item.wrongMsg
+                }
+            });
+        }
+
+        window.nextRiddle = async () => {
+            playClickSound();
+            await syncPatch({ riddleIdx: (roomState.riddleIdx || 0) + 1, riddleModal: null });
+        };
+
+        window.resetRiddles = async () => {
+            playClickSound();
+            await syncPatch({ riddleIdx: 0, riddleScore: 0, riddleModal: null });
+        };
+
+        /* =========================================================
+           MODE 2: SEBERAPA KOMPAK KITA (SYNC TEST)
+           ========================================================= */
+        function renderQuiz() {
+            const idx = roomState.quizIdx || 0;
+            const activeArea = document.getElementById('quiz-active-area');
+            const resultArea = document.getElementById('quiz-result');
+            const turnBadge = document.getElementById('quiz-turn-badge');
+
+            if (idx >= quizQuestions.length) {
+                activeArea.classList.add('hidden');
+                turnBadge.classList.add('hidden');
+                resultArea.classList.remove('hidden');
+
+                const matches = roomState.quizMatches || 0;
+                const pct = Math.round((matches / quizQuestions.length) * 100);
+                document.getElementById('quiz-score-percent').textContent = `${pct}%`;
+
+                let title = "Saling Melengkapi 🌹";
+                let msg = `Cocok di ${matches} dari ${quizQuestions.length} pertanyaan! Perbedaan kecil justru bikin obrolan kalian makin seru.`;
+                if (pct >= 80) {
+                    title = "Sefrekuensi Banget! 👑💖";
+                    msg = `Luar biasa! ${matches} dari ${quizQuestions.length} sama persis! Walau sibuk masing-masing, hati kalian tetap kompak.`;
+                } else if (pct >= 50) {
+                    title = "Chemistry yang Hangat! 🥰";
+                    msg = `Keren! ${matches} dari ${quizQuestions.length} tepat! Kalian sudah saling mengerti dengan baik.`;
+                }
+                document.getElementById('quiz-result-title').textContent = title;
+                document.getElementById('quiz-result-msg').textContent = msg;
+                return;
+            }
+
+            activeArea.classList.remove('hidden');
+            turnBadge.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+
+            const item = quizQuestions[idx];
+            document.getElementById('quiz-progress-text').textContent = `Pertanyaan ${idx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-match-count').textContent = roomState.quizMatches || 0;
+            document.getElementById('quiz-question').textContent = item.q;
+
+            const myChoice = myRole === 'p1' ? roomState.quizP1Choice : roomState.quizP2Choice;
+            const otherChoice = myRole === 'p1' ? roomState.quizP2Choice : roomState.quizP1Choice;
+
+            const statusEl = document.getElementById('quiz-sync-status');
+            if (roomState.quizRevealed) {
+                statusEl.textContent = "Jawaban Terbuka!";
+            } else if (myChoice !== null && otherChoice === null) {
+                statusEl.textContent = "Menunggu dia memilih…";
+            } else if (myChoice === null && otherChoice !== null) {
+                statusEl.textContent = "Dia sudah memilih! Giliranmu ✨";
+            } else {
+                statusEl.textContent = "Pilih jawabanmu";
+            }
+
+            const optsWrap = document.getElementById('quiz-options');
+            optsWrap.innerHTML = '';
+            item.opts.forEach((opt, i) => {
+                const isSelected = myChoice === i;
+                const btn = document.createElement('button');
+                btn.className = isSelected
+                    ? 'w-full p-4 rounded-2xl bg-blush-100 border-2 border-blush-500 text-burgundy font-bold text-sm transition text-center shadow-sm cursor-pointer'
+                    : 'w-full p-4 rounded-2xl bg-white/90 hover:bg-blush-50 border border-blush-200 hover:border-blush-400 text-burgundy font-medium text-sm transition text-center shadow-sm cursor-pointer';
+                btn.textContent = opt;
+                btn.onclick = (e) => selectQuizOption(i, e);
+                optsWrap.appendChild(btn);
+            });
+
+            const revealBox = document.getElementById('quiz-reveal-box');
+            if (roomState.quizRevealed) {
+                revealBox.classList.remove('hidden');
+                const matched = roomState.quizP1Choice === roomState.quizP2Choice;
+                document.getElementById('quiz-reveal-title').textContent = matched ? "Kompak Banget! Sehati 💖" : "Beda Pilihan, Tetap Manis 🥰";
+                document.getElementById('reveal-p1-name').textContent = roomState.p1Name || "Kamu";
+                document.getElementById('reveal-p2-name').textContent = roomState.p2Name || "Sayang";
+                document.getElementById('reveal-p1-ans').textContent = item.opts[roomState.quizP1Choice] ?? "-";
+                document.getElementById('reveal-p2-ans').textContent = item.opts[roomState.quizP2Choice] ?? "-";
+            } else {
+                revealBox.classList.add('hidden');
+            }
+        }
+
+        async function selectQuizOption(i, e) {
+            if (roomState.quizRevealed) return;
+            playClickSound();
+            const patch = myRole === 'p1' ? { quizP1Choice: i } : { quizP2Choice: i };
+            const p1c = myRole === 'p1' ? i : roomState.quizP1Choice;
+            const p2c = myRole === 'p2' ? i : roomState.quizP2Choice;
+
+            if (p1c !== null && p2c !== null) {
+                patch.quizRevealed = true;
+                if (p1c === p2c) {
+                    patch.quizMatches = (roomState.quizMatches || 0) + 1;
+                    playSuccessSound();
+                    if (e) spawnHeartBurst(e.clientX, e.clientY, 20);
+                }
+            }
+            await syncPatch(patch);
+        }
+
+        window.nextQuizQuestion = async () => {
+            playClickSound();
+            await syncPatch({
+                quizIdx: (roomState.quizIdx || 0) + 1,
+                quizP1Choice: null,
+                quizP2Choice: null,
+                quizRevealed: false
+            });
+        };
+
+        window.resetQuiz = async () => {
+            playClickSound();
+            await syncPatch({
+                quizIdx: 0,
+                quizMatches: 0,
+                quizP1Choice: null,
+                quizP2Choice: null,
+                quizRevealed: false
+            });
+        };
+
+        /* =========================================================
+           MODE 3: PAPAN APRESIASI & TANTANGAN (FLIP CARDS)
+           ========================================================= */
+        function renderCards() {
+            const grid = document.getElementById('cards-grid');
+            const indices = roomState.cardIndices || [0, 1, 2, 3, 4, 5];
+            const flips = roomState.cardFlips || [false, false, false, false, false, false];
+            grid.innerHTML = '';
+
+            indices.forEach((poolIdx, idx) => {
+                const card = loveCardsPool[poolIdx % loveCardsPool.length];
+                const wrap = document.createElement('div');
+                wrap.className = `perspective h-48 sm:h-56 cursor-pointer flip-card ${flips[idx] ? 'flipped' : ''}`;
+                wrap.onclick = async (ev) => {
+                    const newFlips = [...flips];
+                    newFlips[idx] = !newFlips[idx];
+                    if (newFlips[idx]) {
+                        playHeartBurstSound();
+                        spawnHeartBurst(ev.clientX, ev.clientY, 12);
+                        showToast("Aksi manis terbuka! Semoga bikin dia tersenyum 🥰");
+                    } else {
+                        playClickSound();
+                    }
+                    await syncPatch({ cardFlips: newFlips });
+                };
+
+                wrap.innerHTML = `
+                    <div class="flip-card-inner shadow-md rounded-3xl">
+                        <div class="flip-card-front bg-gradient-to-br from-blush-400 to-blush-600 text-white flex flex-col items-center justify-center p-4 border-2 border-white/60">
+                            <span class="text-4xl mb-2 animate-float-slow">💌</span>
+                            <span class="font-serif font-bold text-base sm:text-lg">Kejutan #${idx + 1}</span>
+                            <span class="text-[11px] opacity-90 mt-1">Ketuk untuk membuka</span>
+                        </div>
+                        <div class="flip-card-back glass-card flex flex-col items-center justify-center p-4 text-center border-2 border-blush-200">
+                            <span class="text-3xl mb-2">${card.icon}</span>
+                            <h4 class="font-serif font-bold text-burgundy text-sm sm:text-base mb-1.5">${card.title}</h4>
+                            <p class="text-xs text-burgundy/80 leading-relaxed">${card.desc}</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(wrap);
+            });
+        }
+
+        window.shuffleLoveCards = async () => {
+            playClickSound();
+            const poolNums = loveCardsPool.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 6);
+            await syncPatch({ cardIndices: poolNums, cardFlips: [false, false, false, false, false, false] });
+        };
+
+        /* =========================================================
+           MODE 4: SENTUH HATI BERSAMA (LOVE METER CO-OP)
+           ========================================================= */
+        const meterMax = 40;
+
+        function renderMeter() {
+            const count = roomState.meterCount || 0;
+            const pct = Math.min(100, Math.round((count / meterMax) * 100));
+            document.getElementById('meter-bar').style.width = `${pct}%`;
+            document.getElementById('meter-percent').textContent = `${pct}%`;
+            document.getElementById('meter-count').textContent = `${count} Ketukan Hati`;
+            if (pct > 15) document.getElementById('meter-bar-emoji').classList.remove('hidden');
+            else document.getElementById('meter-bar-emoji').classList.add('hidden');
+
+            const msgEl = document.getElementById('meter-message');
+            const p1 = roomState.p1Name || "Kamu";
+            const p2 = roomState.p2Name || "Sayang";
+            if (pct >= 100) {
+                msgEl.textContent = `"100% PENUH! Meski jarang ketemu, hangatnya ${p1} & ${p2} tetap terasa utuh! ❤️"`;
+                document.getElementById('meter-reset-wrap').classList.remove('hidden');
+            } else if (pct >= 75) {
+                msgEl.textContent = `"75% — Sedikit lagi penuhhh Terima kasih sudah saling meluangkan waktu 🌹"`;
+                document.getElementById('meter-reset-wrap').classList.add('hidden');
+            } else if (pct >= 50) {
+                msgEl.textContent = `"50% — Setengah jalan! Di tengah hari sibuk, ini jeda yang paling manis 💕"`;
+                document.getElementById('meter-reset-wrap').classList.add('hidden');
+            } else if (pct >= 25) {
+                msgEl.textContent = `"25% — Hangatnya mulai terasa Enihhh Hhhhh ✨"`;
+                document.getElementById('meter-reset-wrap').classList.add('hidden');
+            } else {
+                msgEl.textContent = `"Di tengah sibuknya hari, ayo sentuh hati ini untuk saling kirim hangat..."`;
+                document.getElementById('meter-reset-wrap').classList.add('hidden');
+            }
+        }
+
+        window.tapHeart = async (e) => {
+            const count = roomState.meterCount || 0;
+            if (count >= meterMax) return;
+            const nextCount = count + 1;
+            const pct = Math.min(100, Math.round((nextCount / meterMax) * 100));
+
+            const heartBtn = document.getElementById('heart-icon');
+            heartBtn.style.transform = 'scale(1.25)';
+            setTimeout(() => heartBtn.style.transform = 'scale(1)', 120);
+
+            playTone(440 + pct * 4, 0.1, 'sine', 0.08);
+            if (e) spawnHeartBurst(e.clientX, e.clientY, pct === 100 ? 28 : 5);
+            if (pct === 100) {
+                playSuccessSound();
+                showToast("100% TANGKI HATI PENUH 🎉💖");
+            }
+            await syncPatch({ meterCount: nextCount });
+        };
+
+        window.resetMeter = async () => {
+            playClickSound();
+            await syncPatch({ meterCount: 0 });
+        };
+
+        /* =========================================================
+           INISIALISASI SAAT HALAMAN DIMUAT
+           ========================================================= */
+        window.onload = () => {
+            createBackgroundHearts();
+            initFirebase();
+        };
+    </script>
+</body>
+</html>
